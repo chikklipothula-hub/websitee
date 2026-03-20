@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order | DroneDash</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tracking.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="map-view" id="map">
+            <div id="drone" class="drone-icon">🛸</div>
+            <div class="user-location">📍</div>
+        </div>
+
+        <div class="status-card">
+            <div class="drag-handle"></div>
+            <div class="status-header">
+                <span class="live-indicator">● LIVE</span>
+                <h3>Arriving in <span id="timer">12</span> mins</h3>
+            </div>
+            
+            <div class="order-info">
+                <p><strong>DroneDash #1024</strong> is en route from Paradise Biryani to your location in Karimnagar.</p>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="progress"></div>
+            </div>
+
+            <button class="btn-support">Call Pilot Support</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/tracking.js') }}"></script>
+</body>
+</html>

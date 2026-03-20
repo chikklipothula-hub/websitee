@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DroneDash | Karimnagar</title>
+
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <meta name="theme-color" content="#ff385c">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <section id="stage-login" class="stage active">
+            <h1 class="logo">DRONEDASH</h1>
+            <p>Karimnagar's Smartest Delivery</p>
+            
+            <div class="input-group">
+                <span>🇮🇳 +91</span>
+                <input type="tel" placeholder="Mobile Number" id="phone-input">
+            </div>
+            
+            <button class="btn-primary" onclick="showRestaurants()">Continue</button>
+        </section>
+
+        <section id="stage-restaurants" class="stage">
+            <h2 style="margin: 20px 0;">Karimnagar Hotspots</h2>
+            
+            <div class="res-card">
+                <h3>Paradise Biryani</h3>
+                <p>4.8 ★ | World Famous</p>
+                <button class="btn-primary" onclick="window.location.href='/menu'">Menu</button>
+            </div>
+
+            <div class="res-card">
+                <h3>Kritunga Restaurant</h3>
+                <p>4.5 ★ | Rayalaseema Style</p>
+                <button class="btn-primary" onclick="window.location.href='/menu'">Menu</button>
+            </div>
+            
+            <div class="res-card">
+                <h3>Trends Restaurant</h3>
+                <p>4.2 ★ | North Indian</p>
+                <button class="btn-primary" onclick="window.location.href='/menu'">Menu</button>
+            </div>
+
+            <div class="res-card">
+                <h3>Red Bucket</h3>
+                <p>4.0 ★ | South Indian</p>
+                <button class="btn-primary" onclick="window.location.href='/menu'">Menu</button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Toggle between Login and Restaurant list
+        function showRestaurants() {
+            document.getElementById('stage-login').classList.remove('active');
+            document.getElementById('stage-restaurants').classList.add('active');
+        }
+
+        // Register Service Worker for PWA "Download"
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register("/sw.js") // Points to the route in app.py
+                    .then(reg => console.log('Service Worker Registered!'))
+                    .catch(err => console.log('Service Worker Failed', err));
+            });
+        }
+    </script>
+</body>
+</html>

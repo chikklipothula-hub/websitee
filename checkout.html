@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | DroneDash</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/checkout.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="checkout-header">
+            <button class="back-btn" onclick="window.history.back()">←</button>
+            <h2>Final Checkout</h2>
+        </header>
+
+        <div class="checkout-content">
+            <div class="glass-card">
+                <h3>Order Summary</h3>
+                <div class="summary-line"><span>Items Total</span><span>₹280</span></div>
+                <div class="summary-line"><span>Drone Delivery</span><span>₹45</span></div>
+                <div class="total-line"><span>Total</span><span id="display-total">₹325</span></div>
+            </div>
+
+            <div class="section">
+                <h3>Delivery Method</h3>
+                <div class="drone-select active">
+                    <span class="icon">🛸</span>
+                    <div>
+                        <strong>Autonomous Drone</strong>
+                        <p>Delivery to your location in 12 mins</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="payment-options">
+                <h3>Select Payment App</h3>
+                
+                <button class="btn-payment" onclick="triggerUPI('com.google.android.apps.nbu.paisa.user')">
+                    <img src="https://img.icons8.com/color/48/google-pay.png" alt="GPay"> Google Pay
+                </button>
+                
+                <button class="btn-payment" onclick="triggerUPI('com.phonepe.app')">
+                    <img src="https://img.icons8.com/color/48/phonepe.png" alt="PhonePe"> PhonePe
+                </button>
+
+                <button class="btn-payment" onclick="triggerUPI('net.one97.paytm')">
+                    <img src="https://img.icons8.com/color/48/paytm.png" alt="Paytm"> Paytm
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="processing-overlay" class="overlay" style="display: none;">
+        <div class="success-box">
+            <div class="spinner"></div>
+            <h2>Verifying Payment...</h2>
+            <p>Please do not close the app while we confirm with your bank.</p>
+        </div>
+    </div>
+
+    <div id="success-overlay" class="overlay" style="display: none;">
+        <div class="success-box">
+            <div class="check-icon">✓</div>
+            <h2>Order Success!</h2>
+            <p>Your drone is being loaded at the Karimnagar Hub.</p>
+            <button class="btn-primary" onclick="window.location.href='/success'">View Order Details</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/checkout.js') }}"></script>
+</body>
+</html>

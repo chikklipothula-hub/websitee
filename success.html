@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Status | DroneDash</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/success.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="success-content">
+            <div id="status-icon" class="icon-circle">
+                <span class="checkmark">✓</span>
+            </div>
+            
+            <h1 id="main-status">Payment Successful!</h1>
+            <p id="sub-status" class="order-id">Preparing your drone in Karimnagar...</p>
+            
+            <div class="details-card">
+                <div class="detail-item">
+                    <span>Order ID</span>
+                    <strong>#DD-992834</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Restaurant</span>
+                    <strong>Paradise Biryani</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Delivery Status</span>
+                    <strong id="delivery-state" class="highlight">Processing</strong>
+                </div>
+            </div>
+
+            <div id="action-area">
+                <button class="track-btn" onclick="window.location.href='/tracking'">
+               Track Live Drone
+                </button>
+            </div>
+    
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/success.js') }}"></script>
+</body>
+</html>

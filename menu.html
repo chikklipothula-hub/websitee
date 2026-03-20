@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | DroneDash Karimnagar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/menu.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="menu-header">
+            <button class="back-btn" onclick="window.history.back()">←</button>
+            <div class="header-info">
+                <h2>Paradise Biryani</h2>
+                <p>Karimnagar • 4.8 ★</p>
+            </div>
+        </header>
+
+        <div class="category-tabs">
+            <span class="tab active">Best Sellers</span>
+            <span class="tab">Biryani</span>
+            <span class="tab">Starters</span>
+        </div>
+
+        <div class="menu-items">
+            <div class="food-card">
+                <div class="food-details">
+                    <span class="veg-icon non-veg"></span>
+                    <h4>Special Mutton Biryani</h4>
+                    <p class="price">₹350</p>
+                    <p class="desc">Tender mutton chunks with premium basmati rice.</p>
+                </div>
+                <div class="food-action">
+                    <div class="food-img" style="background-image: url('https://images.unsplash.com/photo-1563379091339-03b21bc4a4f8?q=80&w=200&auto=format&fit=crop');"></div>
+                    <button class="add-btn" onclick="addToCart('Mutton Biryani', 350)">ADD</button>
+                </div>
+            </div>
+
+            <div class="food-card">
+                <div class="food-details">
+                    <span class="veg-icon veg"></span>
+                    <h4>Paneer Butter Masala</h4>
+                    <p class="price">₹280</p>
+                    <p class="desc">Creamy tomato gravy with fresh paneer cubes.</p>
+                </div>
+                <div class="food-action">
+                    <div class="food-img" style="background-image: url('https://images.unsplash.com/photo-1631452180519-c014fe946bc7?q=80&w=200&auto=format&fit=crop');"></div>
+                    <button class="add-btn" onclick="addToCart('Paneer Masala', 280)">ADD</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="cart-bar" class="cart-bar" style="display: none; justify-content: space-between; align-items: center;">
+    <div class="cart-text">
+        <span id="item-count">0 Items</span> | <span id="total-price">₹0</span>
+    </div>
+    <button class="view-cart-btn" onclick="window.location.href='/checkout'">
+        View Cart →
+    </button>
+</div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/menu.js') }}"></script>
+</body>
+</html>

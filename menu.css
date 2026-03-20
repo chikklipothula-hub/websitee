@@ -1,0 +1,147 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    display: flex;
+    justify-content: center; /* PERFECT CENTERING */
+    align-items: center;     /* PERFECT CENTERING */
+    min-height: 100vh;
+    margin: 0;
+}
+
+.app-container {
+    width: 360px;
+    height: 700px;
+    background: rgba(255, 255, 255, 0.1); /* Glass background */
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: white;
+    position: relative;
+}
+
+/* Header Section */
+.menu-header {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Categories */
+.category-tabs {
+    display: flex;
+    gap: 20px;
+    padding: 15px 20px;
+    overflow-x: auto;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.tab { font-size: 13px; opacity: 0.6; white-space: nowrap; }
+.tab.active { opacity: 1; border-bottom: 2px solid #ff385c; padding-bottom: 5px; }
+
+/* Food Cards */
+.menu-items { flex: 1; overflow-y: auto; padding: 20px; }
+
+.food-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.food-details { width: 60%; text-align: left; }
+.price { font-weight: 600; margin: 5px 0; color: #ff385c; }
+.desc { font-size: 11px; opacity: 0.7; }
+
+.food-action { width: 80px; position: relative; }
+.food-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    background-size: cover;
+    background-position: center;
+}
+
+.add-btn {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    color: #ff385c;
+    border: 1px solid #ff385c;
+    padding: 5px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* Bottom Cart Bar */
+.viewcart-bar {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    background: #60b246; /* Delivery Green */
+    padding: 15px;
+    border-radius: 15px;
+    display: none; /* Shown via JS */
+    justify-content: space-between;
+    align-items: center;
+}
+
+.view-cart-btn { background: none; border: none; color: white; font-weight: bold; cursor: pointer; }
+/* Container and Glass Effect */
+.app-container {
+    width: 360px;
+    height: 700px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    color: white;
+}
+
+/* Floating Cart Bar at Bottom */
+.cart-bar {
+    position: absolute;
+    bottom: 20px;
+    left: 15px;
+    right: 15px;
+    background: #60b246; /* Success Green */
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    z-index: 10;
+}
+
+.view-cart-btn {
+    background: white;
+    color: #60b246;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}

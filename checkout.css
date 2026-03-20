@@ -1,0 +1,127 @@
+/* 1. Global Reset & Background */
+body {
+    /* High-tech background with a dark tint for readability */
+    background: linear-gradient(rgba(10, 10, 25, 0.85), rgba(10, 10, 25, 0.95)), 
+                url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop');
+    
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Keeps background still while you scroll */
+    background-repeat: no-repeat;
+    
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    color: #ffffff;
+}
+
+/* 2. Glassmorphism Effect for all Cards and Overlays */
+.glass-card, 
+.payment-options, 
+.success-box,
+.app-container {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}/* 4. Payment Buttons & Interaction */
+.payment-options h3 {
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.btn-payment {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-payment img {
+    width: 30px;
+    height: 30px;
+    margin-right: 15px;
+}
+
+.btn-payment:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: #ff385c; /* DroneDash Accent Color */
+    transform: translateY(-2px);
+}
+
+.btn-payment:active {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(0.98);
+}
+
+/* 5. Status Overlays & Verification UI */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.success-box {
+    text-align: center;
+    width: 80%;
+    max-width: 400px;
+    border: 1px solid #ff385c;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba(255, 255, 255, 0.1);
+    border-top: 5px solid #ff385c;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.check-icon {
+    font-size: 50px;
+    color: #4CAF50;
+    margin-bottom: 10px;
+}
+
+/* 6. Primary Action Buttons */
+.btn-primary {
+    background: #ff385c;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    margin-top: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #e63252;
+    box-shadow: 0 0 15px rgba(255, 56, 92, 0.4);
+}

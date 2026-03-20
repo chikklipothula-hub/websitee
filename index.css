@@ -1,0 +1,101 @@
+* 1. Global Reset & Background */
+body {
+    /* High-tech background with a dark tint for readability */
+    background: linear-gradient(rgba(10, 10, 25, 0.85), rgba(10, 10, 25, 0.95)), 
+                url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop');
+    
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Keeps background still while you scroll */
+    background-repeat: no-repeat;
+    
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    color: #ffffff;
+}
+/* General Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body {
+    background: linear-gradient(135deg, #61a3ee 0%, #1e293b 100%); /* Deep gradient background */
+    display: flex;
+    justify-content: center; /* PERFECT HORIZONTAL CENTERING */
+    align-items: center;     /* PERFECT VERTICAL CENTERING */
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* The Glassmorphism App Container */
+.app-container {
+    width: 360px;
+    height: 700px;
+    background: rgba(81, 214, 63, 0.1); /* Transparent white */
+    backdrop-filter: blur(15px);          /* THE GLASS BLUR EFFECT */
+    border: 1px solid rgba(14, 148, 238, 0.2);
+    border-radius: 30px;
+    box-shadow: 0 25px 50px rgba(3, 3, 14, 0.5);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    color: white;
+}
+
+/* Stage Visibility Logic */
+.stage {
+    display: none; /* Hidden by default */
+    padding: 30px;
+    height: 100%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.stage.active {
+    display: flex; /* Only the active stage shows */
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* UI Elements */
+.logo { color: #110104; font-size: 32px; font-weight: 800; margin-bottom: 5px; }
+
+.input-group {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 15px;
+    width: 100%;
+    margin: 25px 0;
+    display: flex;
+    border: 1px solid rgba(3, 0, 12, 0.2);
+}
+
+.btn-primary {
+    background: #ff385c;
+    color: white;
+    border: none;
+    padding: 15px;
+    width: 100%;
+    border-radius: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 15px rgba(255, 56, 92, 0.3);
+}
+
+/* Restaurant Cards */
+.res-card {
+    background: rgba(255, 255, 255, 0.05);
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: left;
+}
